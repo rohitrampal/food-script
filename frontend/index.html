@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Food Data Aggregation - Browse foods by category with nutrition information">
+    <title>Food Data Aggregation</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <h1 class="logo" data-i18n="app.title">Food Data</h1>
+                <div class="header-actions">
+                    <button class="lang-toggle" id="langToggle" aria-label="Toggle language">
+                        <span id="langText">हिंदी</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+        <div class="container">
+            <!-- Category Filter -->
+            <section class="category-filter">
+                <div class="category-tabs" id="categoryTabs" role="tablist">
+                    <button class="category-tab active" data-category="all" role="tab" data-i18n="category.all">
+                        All
+                    </button>
+                </div>
+            </section>
+
+            <!-- Loading Indicator -->
+            <div class="loading" id="loading" style="display: none;">
+                <div class="spinner"></div>
+                <p data-i18n="common.loading">Loading...</p>
+            </div>
+
+            <!-- Error Message -->
+            <div class="error" id="error" style="display: none;">
+                <p id="errorMessage"></p>
+                <button class="btn-retry" onclick="loadFoods()" data-i18n="common.retry">Retry</button>
+            </div>
+
+            <!-- Food Grid -->
+            <section class="food-grid" id="foodGrid" role="main">
+                <!-- Food cards will be inserted here -->
+            </section>
+
+            <!-- Pagination -->
+            <section class="pagination" id="pagination" style="display: none;">
+                <button class="btn-pagination" id="prevBtn" onclick="changePage(-1)" disabled data-i18n="pagination.previous">
+                    Previous
+                </button>
+                <span class="page-info" id="pageInfo"></span>
+                <button class="btn-pagination" id="nextBtn" onclick="changePage(1)" data-i18n="pagination.next">
+                    Next
+                </button>
+            </section>
+        </div>
+    </main>
+
+    <!-- Food Detail Modal -->
+    <div class="modal" id="foodModal" role="dialog" aria-labelledby="modalTitle" aria-hidden="true">
+        <div class="modal-overlay" onclick="closeModal()"></div>
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal()" aria-label="Close modal">&times;</button>
+            <div class="modal-body" id="modalBody">
+                <!-- Food details will be inserted here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p data-i18n="app.footer">Food Data Aggregation Application</p>
+        </div>
+    </footer>
+
+    <script src="js/i18n.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
